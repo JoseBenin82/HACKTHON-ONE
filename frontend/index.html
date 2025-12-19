@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FlightOnTime - Sistema de Predicción de Retrasos de Vuelos con Machine Learning">
+    <meta name="keywords" content="vuelos, retrasos, predicción, machine learning, aviación">
+    <title>FlightOnTime - Predicción de Retrasos de Vuelos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">✈️</span>
+                    <h1 class="logo-text">FlightOnTime</h1>
+                </div>
+                <nav class="nav">
+                    <a href="#prediccion" class="nav-link active">Predicción</a>
+                    <a href="#estadisticas" class="nav-link">Estadísticas</a>
+                    <a href="#batch" class="nav-link">Lotes</a>
+                    <a href="http://localhost:8080/swagger-ui.html" target="_blank" class="nav-link">API Docs</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Predice Retrasos de Vuelos con IA</h2>
+                <p class="hero-subtitle">Sistema inteligente de predicción basado en Machine Learning que analiza
+                    múltiples factores para determinar si tu vuelo llegará a tiempo</p>
+                <div class="hero-features">
+                    <div class="feature-badge">
+                        <span class="badge-icon">🧠</span>
+                        <span>Machine Learning</span>
+                    </div>
+                    <div class="feature-badge">
+                        <span class="badge-icon">🌦️</span>
+                        <span>Clima en Tiempo Real</span>
+                    </div>
+                    <div class="feature-badge">
+                        <span class="badge-icon">📊</span>
+                        <span>85% Precisión</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Predicción Individual -->
+            <section id="prediccion" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Predicción Individual</h2>
+                    <p class="section-description">Ingresa los datos de tu vuelo para obtener una predicción instantánea
+                    </p>
+                </div>
+
+                <div class="card">
+                    <form id="predictionForm" class="form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="aerolinea" class="form-label">
+                                    <span class="label-icon">🏢</span>
+                                    Aerolínea
+                                </label>
+                                <select id="aerolinea" class="form-select" required>
+                                    <option value="">Seleccione una aerolínea</option>
+                                    <option value="LATAM">LATAM Airlines</option>
+                                    <option value="GOL">GOL Linhas Aéreas</option>
+                                    <option value="AVIANCA">Avianca</option>
+                                    <option value="COPA">Copa Airlines</option>
+                                    <option value="AMERICAN">American Airlines</option>
+                                    <option value="UNITED">United Airlines</option>
+                                    <option value="DELTA">Delta Air Lines</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="origen" class="form-label">
+                                    <span class="label-icon">🛫</span>
+                                    Aeropuerto de Origen
+                                </label>
+                                <select id="origen" class="form-select" required>
+                                    <option value="">Seleccione origen</option>
+                                    <optgroup label="América Latina">
+                                        <option value="GRU">GRU - São Paulo (Guarulhos), Brasil</option>
+                                        <option value="GIG">GIG - Rio de Janeiro (Galeão), Brasil</option>
+                                        <option value="EZE">EZE - Buenos Aires (Ezeiza), Argentina</option>
+                                        <option value="BOG">BOG - Bogotá (El Dorado), Colombia</option>
+                                        <option value="LIM">LIM - Lima (Jorge Chávez), Perú</option>
+                                        <option value="SCL">SCL - Santiago (Arturo Merino), Chile</option>
+                                        <option value="MEX">MEX - Ciudad de México (Benito Juárez), México</option>
+                                    </optgroup>
+                                    <optgroup label="Estados Unidos">
+                                        <option value="JFK">JFK - Nueva York (John F. Kennedy), EE.UU.</option>
+                                        <option value="MIA">MIA - Miami International, EE.UU.</option>
+                                        <option value="LAX">LAX - Los Ángeles International, EE.UU.</option>
+                                        <option value="ORD">ORD - Chicago (O'Hare), EE.UU.</option>
+                                    </optgroup>
+                                    <optgroup label="Europa">
+                                        <option value="MAD">MAD - Madrid (Barajas), España</option>
+                                        <option value="LHR">LHR - Londres (Heathrow), Reino Unido</option>
+                                        <option value="CDG">CDG - París (Charles de Gaulle), Francia</option>
+                                        <option value="FRA">FRA - Frankfurt, Alemania</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="destino" class="form-label">
+                                    <span class="label-icon">🛬</span>
+                                    Aeropuerto de Destino
+                                </label>
+                                <select id="destino" class="form-select" required>
+                                    <option value="">Seleccione destino</option>
+                                    <optgroup label="América Latina">
+                                        <option value="GRU">GRU - São Paulo (Guarulhos), Brasil</option>
+                                        <option value="GIG">GIG - Rio de Janeiro (Galeão), Brasil</option>
+                                        <option value="EZE">EZE - Buenos Aires (Ezeiza), Argentina</option>
+                                        <option value="BOG">BOG - Bogotá (El Dorado), Colombia</option>
+                                        <option value="LIM">LIM - Lima (Jorge Chávez), Perú</option>
+                                        <option value="SCL">SCL - Santiago (Arturo Merino), Chile</option>
+                                        <option value="MEX">MEX - Ciudad de México (Benito Juárez), México</option>
+                                    </optgroup>
+                                    <optgroup label="Estados Unidos">
+                                        <option value="JFK">JFK - Nueva York (John F. Kennedy), EE.UU.</option>
+                                        <option value="MIA">MIA - Miami International, EE.UU.</option>
+                                        <option value="LAX">LAX - Los Ángeles International, EE.UU.</option>
+                                        <option value="ORD">ORD - Chicago (O'Hare), EE.UU.</option>
+                                    </optgroup>
+                                    <optgroup label="Europa">
+                                        <option value="MAD">MAD - Madrid (Barajas), España</option>
+                                        <option value="LHR">LHR - Londres (Heathrow), Reino Unido</option>
+                                        <option value="CDG">CDG - París (Charles de Gaulle), Francia</option>
+                                        <option value="FRA">FRA - Frankfurt, Alemania</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fecha" class="form-label">
+                                    <span class="label-icon">📅</span>
+                                    Fecha y Hora del Vuelo
+                                </label>
+                                <input type="datetime-local" id="fecha" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <span class="btn-icon">🔮</span>
+                            Predecir Retraso
+                        </button>
+                    </form>
+
+                    <!-- Loading State -->
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p class="loading-text">Analizando vuelo con IA...</p>
+                    </div>
+
+                    <!-- Result -->
+                    <div class="result" id="result"></div>
+                </div>
+            </section>
+
+            <!-- Estadísticas -->
+            <section id="estadisticas" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Estadísticas del Día</h2>
+                    <p class="section-description">Métricas en tiempo real de las predicciones realizadas</p>
+                </div>
+
+                <button id="loadStatsBtn" class="btn btn-secondary">
+                    <span class="btn-icon">📊</span>
+                    Cargar Estadísticas
+                </button>
+
+                <div id="statsContainer" class="stats-grid"></div>
+            </section>
+
+            <!-- Predicción por Lotes -->
+            <section id="batch" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Predicción por Lotes</h2>
+                    <p class="section-description">Procesa múltiples vuelos desde un archivo CSV</p>
+                </div>
+
+                <div class="card">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📁</div>
+                        <h3 class="upload-title">Arrastra tu archivo CSV aquí</h3>
+                        <p class="upload-description">o haz clic para seleccionar</p>
+                        <input type="file" id="csvFile" accept=".csv" class="file-input">
+                        <button type="button" class="btn btn-secondary"
+                            onclick="document.getElementById('csvFile').click()">
+                            Seleccionar Archivo
+                        </button>
+                    </div>
+
+                    <div id="batchResult" class="batch-result"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">FlightOnTime</h3>
+                    <p class="footer-text">Sistema de predicción de retrasos de vuelos con Machine Learning</p>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Enlaces</h4>
+                    <ul class="footer-links">
+                        <li><a href="http://localhost:8080/swagger-ui.html" target="_blank">API Documentation</a></li>
+                        <li><a href="http://localhost:8080/h2-console" target="_blank">Database Console</a></li>
+                        <li><a href="http://localhost:8000/docs" target="_blank">ML Service Docs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Tecnologías</h4>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Java Spring Boot</span>
+                        <span class="tech-badge">Python FastAPI</span>
+                        <span class="tech-badge">Scikit-learn</span>
+                        <span class="tech-badge">Docker</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FlightOnTime - Hackathon Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
